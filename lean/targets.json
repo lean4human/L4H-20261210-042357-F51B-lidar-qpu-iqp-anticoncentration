@@ -24,6 +24,30 @@
           "value": "该下界是定理 2 在推导硬件受限系综采样困难性时使用的反集中假设。"
         }
       },
+      "review": {
+        "boundary_cases": "Ordered edges exclude loops and mirrored duplicates, the nonempty premise excludes unavailable factor ensembles, n is positive and d at least three. Both probability inequalities allow equality and angles are half-open.",
+        "correspondence": {
+          "conclusion": "For each d ≥ 3, there exist positive constants a,b such that every admissible graph, size, fixed field vector and output obeys the lower bound b for the probability of P ≥ a·2^(−n).",
+          "correspondence": "The literal rotation, Hamiltonian, circuit, squared amplitude, product law, tail event and quantifier order agree with Definition 1 and Conjecture 2. Constants depending only on d give uniform bounds across admissible hardware and sizes.",
+          "definitions": "Ordered edge pairs on Fin n encode simple labelled undirected graphs. Filtered powersets give spanning regular factors. Tensor products, the diagonal Hamiltonian and squared amplitude specify the exact circuit probability.",
+          "hypotheses": "Natural degrees satisfy 3 ≤ d ≤ D, size is positive, edges are strictly ordered, every vertex has degree D, the d-factor set is nonempty and the fields are arbitrary fixed reals.",
+          "reviewer": "site-review-67Aubd6-JCB5o3Gi1WAjAE8wxJliAJhMYR2yy7RMpnM",
+          "scope": "The target preserves Lidar’s general positive conjecture, posed in v1. Proposition 1 settles the complete-graph specialization. The TrureTuring result is credited for refuting the general conjecture within a bounded-degree family.",
+          "source_statement": "Conjecture 2 on p. 4 of v1 asks whether the output-event probability in Eq. (20) has uniform positive constants depending only on d. Definition 1 and Eqs. (17)–(19) specify the ensemble and circuit."
+        },
+        "dependencies": "The frozen target imports Mathlib and supplies its own graph, gate, circuit and probability definitions over standard finite sets, complex matrices and measures. Pinned elaboration is handled by the service.",
+        "domains": "Vertices are Fin n, sizes and degrees are naturals, fields and angles are real, computational bitstrings are Fin n → Bool and circuit entries are complex. Samples are edge sets and real angle vectors.",
+        "evidence": {
+          "audit_sha256": "2f829534992a5ad100953229d1bf7098deb6b8a6d66c980228d113e6525e14ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2d36c18001a30750a86a92ad0fb50719a31b7b7562d630987180011d1963b60"
+        },
+        "nonvacuity": "For d ≥ 3, complete hardware on d+1 vertices with D=d has a spanning d-factor. The nonempty factor premise and normalized angle measure yield real probability spaces on eligible graphs.",
+        "preparer": "site-publication-a97164ae8aa1db4796f8619908186c28b4b29339",
+        "reviewer": "site-review-67Aubd6-JCB5o3Gi1WAjAE8wxJliAJhMYR2yy7RMpnM",
+        "source_sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178",
+        "target_digest": "ea74b40fda5f496f081e55987d8f4156b6e1afc67510f8a691337732286977b8"
+      },
       "source": {
         "authors": [
           "Daniel A. Lidar"
@@ -34,7 +58,7 @@
         "revision": "a97164ae8aa1db4796f8619908186c28b4b29339",
         "sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea74b40fda5f496f081e55987d8f4156b6e1afc67510f8a691337732286977b8"
     }
   }
