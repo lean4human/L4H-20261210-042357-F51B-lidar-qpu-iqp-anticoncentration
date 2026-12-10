@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict order excludes loops and reverse duplicate orientations. Finset excludes duplicate edges. Impossible degrees such as D ≥ n cannot satisfy the premises.",
+      "clause": "hardware-and-degree",
+      "conclusion": "Every eligible graph is within the universal lower-bound obligation. Pointwise quantification across D is justified by constants depending only on d.",
+      "definitions": "Fin n represents labelled vertices. Strictly increasing endpoint pairs represent unordered nonloop edges exactly once, and lidarEdgeDegree counts incident edges using symmetric pairs.",
+      "dependencies": "The representation relies on finite edge sets and symmetric-pair incidence, implemented directly via Mathlib.",
+      "hypotheses": "Definition 1 requires simple D-regular hardware and fixed d with 3 ≤ d ≤ D. The target explicitly requires positive n, ordered endpoints and every vertex degree D.",
+      "nonvacuity": "Complete hardware on d+1 vertices has degree d and a spanning d-factor, so admissible finite graphs exist for every allowed d.",
+      "quantifiers": "The outer quantifier ranges over every natural d at least three. A pair of constants for d must work across admissible sizes, hardware degrees and graphs.",
+      "scope_and_credit": "Definition 1, pp. 3–4, Daniel A. Lidar. D is fixed within the bounded-degree setting of a family. There is no additional coherence condition between graph sizes. Proposition 1 addresses complete graphs with growing D.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D=d, the hardware edges themselves form a factor. When no factor exists, the explicit premise excludes that case.",
+      "clause": "factor-ensemble",
+      "conclusion": "lidarJoint applies uniformOn to exactly this finite set, assigning equal probability to each spanning d-factor.",
+      "definitions": "The powerset contains all edge subsets. Filtering for degree d at every vertex of the original Fin n gives exactly the spanning regular subgraphs of Eq. (17).",
+      "dependencies": "The graph factor law uses lidarEdgeDegree, hardware.powerset, Finset.filter and ProbabilityTheory.uniformOn.",
+      "hypotheses": "The target explicitly requires (lidarFactors hardware d).Nonempty, implementing the nonempty-factor assumption immediately after Eq. (17).",
+      "nonvacuity": "A nonempty finite set carries a normalized uniform measure. D=d supplies an admissible ensemble with a single factor.",
+      "quantifiers": "The factor set is determined by fixed hardware and d, with every labelled vertex subject to the degree condition.",
+      "scope_and_credit": "Definition 1 and Eq. (17), p. 4, establish the exact graph ensemble. The source permits disconnected factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes zero and excludes 2π. Normalized Lebesgue measure on it has finite positive mass.",
+      "clause": "angle-law",
+      "conclusion": "The resulting joint sample is one spanning factor and n independent random angles with the law specified for Eq. (20).",
+      "definitions": "The product measure uses the conditional Lebesgue measure on the half-open real interval of length 2π for each coordinate.",
+      "dependencies": "The angle law uses Measure.pi and ProbabilityTheory.cond volume on Set.Ico. lidarJoint takes the product with the factor measure.",
+      "hypotheses": "Each angle is uniform on [0,2π), and the independent graph-angle sampling is represented by the product in lidarJoint.",
+      "nonvacuity": "The interval length is positive and finite. Its finite product and the nonempty factor law are probability distributions.",
+      "quantifiers": "Measurement angles are random coordinates, one per vertex, sampled independently of one another and independently of the graph.",
+      "scope_and_credit": "The i.i.d. measurement rule is stated immediately before Eq. (18), p. 4. Conjectures 1 and 2 describe the joint graph-angle draw.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At angle zero the rotation has both diagonal entries one. The two eigenphase signs follow from the two possible computational basis indices.",
+      "clause": "single-qubit-gates",
+      "conclusion": "The RZ diagonal entries are exp(−iθ/2) and exp(+iθ/2), and multiplication by Hadamard on the left gives the terminal gate of Eq. (18).",
+      "definitions": "lidarZSign returns +1 on false and −1 on true. lidarHadamard scales the sum of X and Z by √2/2. lidarRZ has eigenphase exponent −iθ(1/2−bit).",
+      "dependencies": "lidarZSign, lidarHadamard, lidarRZ, lidarBasisIndex and Matrix.diagonal supply the matrix entries.",
+      "hypotheses": "The two-dimensional basis uses Fin 2, and lidarBasisIndex identifies false with zero and true with one.",
+      "nonvacuity": "The gates are explicitly finite complex matrices defined for arbitrary real angles, including zero and negative angles.",
+      "quantifiers": "The rotation is defined for each real angle and each qubit basis value. The same Hadamard gate is used at every site.",
+      "scope_and_credit": "Eqs. (4a), (18), and (19a) specify these gates. The QPU-restricted ensemble uses continuous angles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative real fields are permitted. The ordered edge convention counts each undirected edge once.",
+      "clause": "hamiltonian",
+      "conclusion": "The exponential of minus the imaginary unit times the energy gives the corresponding diagonal entry of the circuit phase operator.",
+      "definitions": "The diagonal Hamiltonian is represented by its real eigenvalue. The first sum ranges over sites and the second over unordered interaction edges.",
+      "dependencies": "lidarEnergy and lidarZSign determine the diagonal values, and lidarCircuit exponentiates the corresponding imaginary phase.",
+      "hypotheses": "Eq. (19b) uses arbitrary fixed real one-qubit angles and coefficient π/4 on active edges. The target accepts every real field vector.",
+      "nonvacuity": "For any graph and real field vector, each finite sum gives a real energy eigenvalue on the full computational basis.",
+      "quantifiers": "The arbitrary real vector fields is selected before random sampling. Energy is defined for every computational basis bit assignment.",
+      "scope_and_credit": "Eq. (19b) and the paragraph following it specify the Hamiltonian and arbitrary fixed fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product covers all qubits. The Boolean-to-Fin-2 conversion preserves every computational basis assignment.",
+      "clause": "literal-circuit",
+      "conclusion": "The three factors of the matrix product appear in the order of Eq. (19a), with the rightmost Hadamard layer acting first.",
+      "definitions": "lidarTensor gives the product of individual matrix entries indexed by Boolean bitstrings via lidarBasisIndex. The middle matrix is the diagonal energy exponential.",
+      "dependencies": "lidarTensor, lidarBasisIndex, lidarHadamard, lidarRZ, lidarEnergy and Matrix.diagonal define the three circuit factors.",
+      "hypotheses": "The initial layer is W on each qubit, the terminal single-qubit gate is W RZ(θ_i), and the diagonal evolution uses the stated Hamiltonian.",
+      "nonvacuity": "Finite complex matrices and energy exponentials exist for every sample with real fields and angles.",
+      "quantifiers": "For every sampled graph and angle vector, the fixed field vector determines a circuit on all n qubits.",
+      "scope_and_credit": "Eqs. (18)–(19a), p. 4. The manuscript follows the equality exhibiting the random terminal rotation explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All-zero, all-one and mixed bitstrings belong to the output domain. Squared modulus is nonnegative even for zero amplitude.",
+      "clause": "output-probability",
+      "conclusion": "The resulting real value is the probability used in the threshold event of Eq. (20), with the amplitude convention of Eq. (5).",
+      "definitions": "The matrix entry at row output and column all-zero is the complex transition amplitude. Complex.normSq takes its squared modulus.",
+      "dependencies": "lidarOutputProbability depends on lidarCircuit and Mathlib Complex.normSq.",
+      "hypotheses": "The use of computational basis and all-zero initialization implements precisely the source output distribution.",
+      "nonvacuity": "The bitstring domain has 2^n elements. The given Hadamard and diagonal phase matrices define the intended finite unitary circuit.",
+      "quantifiers": "Every output is a function Fin n → Bool. The input is the constantly false bitstring and each sample determines the circuit.",
+      "scope_and_credit": "Eq. (5), p. 2, and Eq. (51), p. 8, give the literal probability convention used in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sizes with impossible degree or parity cannot meet the assumptions. Every real field vector is permitted.",
+      "clause": "admissibility-and-fixed-fields",
+      "conclusion": "The lower bound is required on every output bitstring for every eligible hardware and real field choice.",
+      "definitions": "A hardware graph is admissible when it has a positive size, required degrees, and a spanning d-factor. The joint law consists of the uniform factor distribution and independent continuous angles.",
+      "dependencies": "The target and probability definitions refer to lidarFactors, lidarEdgeDegree, lidarJoint, and lidarOutputProbability.",
+      "hypotheses": "The target has positive n, d ≤ D, ordered pairs, D-regularity and a nonempty factor set. Real fields are chosen outside the joint measure.",
+      "nonvacuity": "The nonempty finite factor law and the finite positive angle interval ensure a normalized joint probability distribution.",
+      "quantifiers": "The assumptions apply to each hardware graph and field vector, and the output is universally quantified after the admissibility premises.",
+      "scope_and_credit": "Definition 1, Eq. (17) and its following sentence, and the text after Eq. (19b) supply the hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both a and b are strictly positive, and equality is allowed in the event threshold and in the probability bound. The scale 2^(−n) is positive.",
+      "clause": "uniform-constants-and-tail",
+      "conclusion": "Eq. (20) requires the probability of P ≥ a·2^(−n) to be at least b. The frozen target states the positive conjecture, allowing its negation to be proved in a disproof submission.",
+      "definitions": "lidarTailProbability evaluates the real joint measure of the event a * (2^n)⁻¹ ≤ lidarOutputProbability. Its comparison with b is the required lower bound.",
+      "dependencies": "lidarTailProbability composes finite graph factors, matrix circuit, squared modulus and product measures. The target imports Mathlib.",
+      "hypotheses": "Every graph and field vector must meet the previously anchored admissibility conditions from Definition 1 and the circuit definitions.",
+      "nonvacuity": "Admissible graphs and nonempty graph-angle probability spaces exist. The strict positivity conditions exclude trivial zero lower bounds.",
+      "quantifiers": "For each natural d at least three there must exist real a and b strictly positive. They are chosen before n, D, hardware, fields, and every output.",
+      "scope_and_credit": "Daniel A. Lidar, Conjecture 2, Eq. (20), p. 4. Proposition 1 proves the complete-graph special case. TrureTuring later supplies a counterexample for a bounded-degree family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2d36c18001a30750a86a92ad0fb50719a31b7b7562d630987180011d1963b60",
+  "repository": "lean4human/L4H-20261210-042357-F51B-lidar-qpu-iqp-anticoncentration",
+  "reviewer_operation": "site-review-67Aubd6-JCB5o3Gi1WAjAE8wxJliAJhMYR2yy7RMpnM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared v1 Definition 1, Eqs. (17)–(20), Eq. (5) and the literal probability restatement in Eq. (51) against the frozen manuscript and Lean target. The admissible size, simple D-regular hardware, nonempty spanning d-factors, independent uniform graph and angle sampling, arbitrary fixed fields, Hadamard and Z rotation, diagonal coupling π/4, tensor circuit, all-zero amplitude, squared norm, positive constants depending only on d, inclusive threshold and universal output quantifier are all present. Proposition 1 proves the complete-graph special case. The conclusion leaves the general Conjecture 2 open in v1. TrureTuring is credited for the later counterexample within the universal scope.",
+  "source_digest": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178",
+  "target_id": "proposition"
+}

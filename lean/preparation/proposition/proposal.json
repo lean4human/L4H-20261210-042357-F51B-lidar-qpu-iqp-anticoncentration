@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $d\\ge 3$. For each admissible size $n$, let $H_n$ be a fixed simple $D$-regular graph on $n$ labelled vertices, where $D\\ge d$.",
+      "id": "hardware-and-degree",
+      "lean_fragment": "∀ (n D : ℕ) (hardware : Finset (Fin n × Fin n)) (fields : Fin n → ℝ),\n        0 < n →\n        d ≤ D →\n        (∀ edge ∈ hardware, edge.1.val < edge.2.val) →\n        (∀ vertex, lidarEdgeDegree hardware vertex = D) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $d$-factor is a spanning $d$-regular subgraph of $H_n$. Draw $G$ uniformly from the $d$-factors of $H_n$.",
+      "id": "factor-ensemble",
+      "lean_fragment": "hardware.powerset.filter fun edges => ∀ vertex, lidarEdgeDegree edges vertex = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Independently draw $\\theta_1,\\ldots,\\theta_n$ uniformly from $[0,2\\pi)$.",
+      "id": "angle-law",
+      "lean_fragment": "Measure.pi fun _ => ProbabilityTheory.cond volume (Set.Ico 0 (2 * Real.pi))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be the Hadamard gate, $Z_i$ the Pauli $Z$ operator on qubit $i$, and $R_Z(\\theta)=e^{-i\\theta Z/2}$.",
+      "id": "single-qubit-gates",
+      "lean_fragment": "Matrix.diagonal fun i : Fin 2 =>\n    Complex.exp (-Complex.I * (angle : ℂ) * ((((1 : ℕ) : ℝ) / 2 - i.val : ℝ) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary fixed one-qubit angles $v_i\\in\\mathbb R$, set\n$$\nH'_Z(G)=\\sum_{i=1}^n v_i Z_i+\\frac{\\pi}{4}\\sum_{\\{i,j\\}\\in E(G)} Z_iZ_j,",
+      "id": "hamiltonian",
+      "lean_fragment": "(∑ i, fields i * lidarZSign (bits i)) +\n    (Real.pi / 4) * ∑ edge ∈ edges, lidarZSign (bits edge.1) * lidarZSign (bits edge.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U_{G,\\theta}=\\left(\\bigotimes_{i=1}^n W R_Z(\\theta_i)\\right)e^{-iH'_Z(G)}W^{\\otimes n}.",
+      "id": "literal-circuit",
+      "lean_fragment": "(lidarTensor fun i => lidarHadamard * lidarRZ (angles i)).submatrix\n      lidarBasisIndex lidarBasisIndex *\n    Matrix.diagonal (fun bits => Complex.exp (-Complex.I * (lidarEnergy edges fields bits : ℂ))) *\n    (lidarTensor fun _ : Fin n => lidarHadamard).submatrix lidarBasisIndex lidarBasisIndex",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each output string $s\\in\\{0,1\\}^n$, write $P_{G,\\theta}(s)=|\\langle s|U_{G,\\theta}|0^{\\otimes n}\\rangle|^2$.",
+      "id": "output-probability",
+      "lean_fragment": "Complex.normSq (lidarCircuit edges fields angles output (fun _ => false))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hardware graph has $n\\ge 1$ vertices and at least one $d$-factor. The degrees $d$ and $D$ are fixed independently of $n$ in each hardware family, with $3\\le d\\le D$. The angles $v_i$ are fixed before drawing the circuit instance. The probability is over the joint draw of the factor and the measurement angles.",
+      "id": "admissibility-and-fixed-fields",
+      "lean_fragment": "(lidarFactors hardware d).Nonempty →\n        ∀ output : Fin n → Bool, b ≤ lidarTailProbability hardware d fields a output",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist $a,b>0$ depending only on $d$ such that, for every admissible size, hardware graph, choice of fixed angles, and output string $s$,\n$$\n\\Pr_{G,\\theta}\\!\\left[P_{G,\\theta}(s)\\ge a\\,2^{-n}\\right]\\ge b?\n$$",
+      "id": "uniform-constants-and-tail",
+      "lean_fragment": "∀ d : ℕ, 3 ≤ d →\n    ∃ a b : ℝ, 0 < a ∧ 0 < b ∧\n      ∀ (n D : ℕ) (hardware : Finset (Fin n × Fin n)) (fields : Fin n → ℝ),\n        0 < n →\n        d ≤ D →\n        (∀ edge ∈ hardware, edge.1.val < edge.2.val) →\n        (∀ vertex, lidarEdgeDegree hardware vertex = D) →\n        (lidarFactors hardware d).Nonempty →\n        ∀ output : Fin n → Bool, b ≤ lidarTailProbability hardware d fields a output",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a97164ae8aa1db4796f8619908186c28b4b29339",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the literal conjecture using labelled graph factors, complex circuit matrices, arbitrary fixed fields and independent continuous angles, preserving both constants and their full quantifier order.",
+      "credit": "Daniel A. Lidar proposed Conjecture 2 in arXiv:2512.07127v1 on 8 December 2025. Proposition 1 establishes the complete-graph special case. The pinned TrureTuring declaration OpLidarSettlement.result supplies the later counterexample on a 5-regular family with 4-factors.",
+      "motivation": "Lidar introduces the QPU-restricted IQP ensemble to express a hardware-faithful anticoncentration assumption used in the sampling-hardness implication of Theorem 2.",
+      "statement": "Fix an integer $d\\ge 3$. For each admissible size $n$, let $H_n$ be a fixed simple $D$-regular graph on $n$ labelled vertices, where $D\\ge d$. A $d$-factor is a spanning $d$-regular subgraph of $H_n$. Draw $G$ uniformly from the $d$-factors of $H_n$. Independently draw $\\theta_1,\\ldots,\\theta_n$ uniformly from $[0,2\\pi)$.\n\nLet $W$ be the Hadamard gate, $Z_i$ the Pauli $Z$ operator on qubit $i$, and $R_Z(\\theta)=e^{-i\\theta Z/2}$. For arbitrary fixed one-qubit angles $v_i\\in\\mathbb R$, set\n$$\nH'_Z(G)=\\sum_{i=1}^n v_i Z_i+\\frac{\\pi}{4}\\sum_{\\{i,j\\}\\in E(G)} Z_iZ_j,\n\\qquad\nU_{G,\\theta}=\\left(\\bigotimes_{i=1}^n W R_Z(\\theta_i)\\right)e^{-iH'_Z(G)}W^{\\otimes n}.\n$$\nFor each output string $s\\in\\{0,1\\}^n$, write $P_{G,\\theta}(s)=|\\langle s|U_{G,\\theta}|0^{\\otimes n}\\rangle|^2$.\n\nDo there exist $a,b>0$ depending only on $d$ such that, for every admissible size, hardware graph, choice of fixed angles, and output string $s$,\n$$\n\\Pr_{G,\\theta}\\!\\left[P_{G,\\theta}(s)\\ge a\\,2^{-n}\\right]\\ge b?\n$$",
+      "title": "Lidar’s anticoncentration conjecture for the QPU-restricted IQP ensemble"
+    },
+    "zh": {
+      "contribution": "本目标以有限带标号图的正则生成因子、复矩阵量子电路及独立连续测量角的联合概率忠实表达猜想 2，保留两项正常数的依赖关系和全称范围。",
+      "credit": "Daniel A. Lidar 于 2025 年 12 月 8 日的 arXiv:2512.07127v1 提出猜想 2，原文命题 1 只证明完全图情形。固定 TrureTuring 声明 OpLidarSettlement.result 给出 5 正则硬件图上均匀 4 因子系综的后续否证。",
+      "motivation": "Lidar 为原生硬件耦合约束建立 QPU 受限的 IQP 随机系综。其定理 2 的采样困难性推导需要对规模、硬件图、固定场和输出位串一致的正概率反集中下界。",
+      "statement": "固定整数 $d\\ge 3$。对每个合格的规模 $n$，令 $H_n$ 为一个固定的 $D$ 正则简单图，顶点共有 $n$ 个且带标号，其中 $D\\ge d$。$H_n$ 的 $d$ 因子是它的 $d$ 正则生成子图。从这些 $d$ 因子中均匀抽取 $G$，并且独立于 $G$，从 $[0,2\\pi)$ 独立均匀抽取 $\\theta_1,\\ldots,\\theta_n$。\n\n设 $W$ 为 Hadamard 门，$Z_i$ 为作用于第 $i$ 个量子比特的 Pauli $Z$ 算符，且 $R_Z(\\theta)=e^{-i\\theta Z/2}$。给定任意固定的单量子比特角 $v_i\\in\\mathbb R$，令\n$$\nH'_Z(G)=\\sum_{i=1}^n v_i Z_i+\\frac{\\pi}{4}\\sum_{\\{i,j\\}\\in E(G)} Z_iZ_j,\n\\qquad\nU_{G,\\theta}=\\left(\\bigotimes_{i=1}^n W R_Z(\\theta_i)\\right)e^{-iH'_Z(G)}W^{\\otimes n}.\n$$\n对每个输出位串 $s\\in\\{0,1\\}^n$，记 $P_{G,\\theta}(s)=|\\langle s|U_{G,\\theta}|0^{\\otimes n}\\rangle|^2$。\n\n是否存在仅依赖于 $d$ 的 $a,b>0$，使得对每个合格的规模、硬件图、固定角选择及输出位串 $s$，都有\n$$\n\\Pr_{G,\\theta}\\!\\left[P_{G,\\theta}(s)\\ge a\\,2^{-n}\\right]\\ge b?\n$$",
+      "title": "Lidar 的 QPU 受限 IQP 系综反集中猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042357-F51B-lidar-qpu-iqp-anticoncentration",
+  "review_scope": {
+    "boundary_cases": "Ordered edges exclude loops and mirrored duplicates, the nonempty premise excludes unavailable factor ensembles, n is positive and d at least three. Both probability inequalities allow equality and angles are half-open.",
+    "correspondence": {
+      "conclusion": "For each d ≥ 3, there exist positive constants a,b such that every admissible graph, size, fixed field vector and output obeys the lower bound b for the probability of P ≥ a·2^(−n).",
+      "correspondence": "The literal rotation, Hamiltonian, circuit, squared amplitude, product law, tail event and quantifier order agree with Definition 1 and Conjecture 2. Constants depending only on d give uniform bounds across admissible hardware and sizes.",
+      "definitions": "Ordered edge pairs on Fin n encode simple labelled undirected graphs. Filtered powersets give spanning regular factors. Tensor products, the diagonal Hamiltonian and squared amplitude specify the exact circuit probability.",
+      "hypotheses": "Natural degrees satisfy 3 ≤ d ≤ D, size is positive, edges are strictly ordered, every vertex has degree D, the d-factor set is nonempty and the fields are arbitrary fixed reals.",
+      "reviewer": "site-review-67Aubd6-JCB5o3Gi1WAjAE8wxJliAJhMYR2yy7RMpnM",
+      "scope": "The target preserves Lidar’s general positive conjecture, posed in v1. Proposition 1 settles the complete-graph specialization. The TrureTuring result is credited for refuting the general conjecture within a bounded-degree family.",
+      "source_statement": "Conjecture 2 on p. 4 of v1 asks whether the output-event probability in Eq. (20) has uniform positive constants depending only on d. Definition 1 and Eqs. (17)–(19) specify the ensemble and circuit."
+    },
+    "dependencies": "The frozen target imports Mathlib and supplies its own graph, gate, circuit and probability definitions over standard finite sets, complex matrices and measures. Pinned elaboration is handled by the service.",
+    "domains": "Vertices are Fin n, sizes and degrees are naturals, fields and angles are real, computational bitstrings are Fin n → Bool and circuit entries are complex. Samples are edge sets and real angle vectors.",
+    "nonvacuity": "For d ≥ 3, complete hardware on d+1 vertices with D=d has a spanning d-factor. The nonempty factor premise and normalized angle measure yield real probability spaces on eligible graphs.",
+    "preparer": "site-publication-a97164ae8aa1db4796f8619908186c28b4b29339",
+    "reviewer": "site-review-67Aubd6-JCB5o3Gi1WAjAE8wxJliAJhMYR2yy7RMpnM",
+    "source_sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178",
+    "target_digest": "ea74b40fda5f496f081e55987d8f4156b6e1afc67510f8a691337732286977b8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel A. Lidar"
+    ],
+    "locator": "p. 4, Conjecture 2 and Eq. (20). Definition 1 spans pp. 3–4. The factor ensemble and IQP circuit are given in Eqs. (17)–(19), p. 4.",
+    "path": "README.md",
+    "prior_credit": "Daniel A. Lidar posed Conjecture 2. TrureTuring’s cited Lean result refutes the uniform lower bound on a simple 5-regular hardware family with 4-factors, sizes n = 6m with m ≥ 3, and fixed fields v_i = π/7. This family suffices to refute the universal statement.",
+    "revision": "a97164ae8aa1db4796f8619908186c28b4b29339",
+    "sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178"
+  },
+  "source_digest": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178",
+  "sources": {
+    "README.md": {
+      "sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators\n\n/-- Each undirected edge is stored as a pair in increasing vertex order. -/\ndef lidarEdgeDegree {n : ℕ} (edges : Finset (Fin n × Fin n)) (vertex : Fin n) :\n    ℕ :=\n  (edges.filter fun edge => vertex ∈ s(edge.1, edge.2)).card\n\ndef lidarFactors {n : ℕ} (hardware : Finset (Fin n × Fin n)) (d : ℕ) :\n    Finset (Finset (Fin n × Fin n)) :=\n  hardware.powerset.filter fun edges => ∀ vertex, lidarEdgeDegree edges vertex = d\n\nnoncomputable def lidarZSign (bit : Bool) : ℝ :=\n  if bit then -1 else 1\n\nnoncomputable def lidarHadamard : Matrix (Fin 2) (Fin 2) ℂ :=\n  ((Real.sqrt 2 / 2 : ℝ) : ℂ) •\n    ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) + !![1, 0; 0, -1])\n\nnoncomputable def lidarRZ (angle : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=\n  Matrix.diagonal fun i : Fin 2 =>\n    Complex.exp (-Complex.I * (angle : ℂ) * ((((1 : ℕ) : ℝ) / 2 - i.val : ℝ) : ℂ))\n\nnoncomputable def lidarTensor {n : ℕ} (gates : Fin n → Matrix (Fin 2) (Fin 2) ℂ) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, gates i (x i) (y i)\n\ndef lidarBasisIndex {n : ℕ} (bits : Fin n → Bool) (i : Fin n) : Fin 2 :=\n  if bits i then 1 else 0\n\nnoncomputable def lidarEnergy {n : ℕ} (edges : Finset (Fin n × Fin n))\n    (fields : Fin n → ℝ) (bits : Fin n → Bool) : ℝ :=\n  (∑ i, fields i * lidarZSign (bits i)) +\n    (Real.pi / 4) * ∑ edge ∈ edges, lidarZSign (bits edge.1) * lidarZSign (bits edge.2)\n\nnoncomputable def lidarCircuit {n : ℕ} (edges : Finset (Fin n × Fin n))\n    (fields angles : Fin n → ℝ) : Matrix (Fin n → Bool) (Fin n → Bool) ℂ :=\n  (lidarTensor fun i => lidarHadamard * lidarRZ (angles i)).submatrix\n      lidarBasisIndex lidarBasisIndex *\n    Matrix.diagonal (fun bits => Complex.exp (-Complex.I * (lidarEnergy edges fields bits : ℂ))) *\n    (lidarTensor fun _ : Fin n => lidarHadamard).submatrix lidarBasisIndex lidarBasisIndex\n\nnoncomputable def lidarOutputProbability {n : ℕ} (edges : Finset (Fin n × Fin n))\n    (fields angles : Fin n → ℝ) (output : Fin n → Bool) : ℝ :=\n  Complex.normSq (lidarCircuit edges fields angles output (fun _ => false))\n\nnoncomputable def lidarUniformAngles (n : ℕ) : Measure (Fin n → ℝ) :=\n  Measure.pi fun _ => ProbabilityTheory.cond volume (Set.Ico 0 (2 * Real.pi))\n\nnoncomputable def lidarJoint {n : ℕ} (hardware : Finset (Fin n × Fin n)) (d : ℕ) :\n    Measure (Finset (Fin n × Fin n) × (Fin n → ℝ)) :=\n  (ProbabilityTheory.uniformOn (↑(lidarFactors hardware d))).prod (lidarUniformAngles n)\n\nnoncomputable def lidarTailProbability {n : ℕ} (hardware : Finset (Fin n × Fin n)) (d : ℕ)\n    (fields : Fin n → ℝ) (a : ℝ) (output : Fin n → Bool) : ℝ :=\n  (lidarJoint hardware d).real\n    {sample | a * ((2 : ℝ) ^ n)⁻¹ ≤ lidarOutputProbability sample.1 fields sample.2 output}\n\n/-- Conjecture 2 of Lidar, arXiv:2512.07127v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d →\n    ∃ a b : ℝ, 0 < a ∧ 0 < b ∧\n      ∀ (n D : ℕ) (hardware : Finset (Fin n × Fin n)) (fields : Fin n → ℝ),\n        0 < n →\n        d ≤ D →\n        (∀ edge ∈ hardware, edge.1.val < edge.2.val) →\n        (∀ vertex, lidarEdgeDegree hardware vertex = D) →\n        (lidarFactors hardware d).Nonempty →\n        ∀ output : Fin n → Bool, b ≤ lidarTailProbability hardware d fields a output\n",
+    "state": "preparing",
+    "target_digest": "ea74b40fda5f496f081e55987d8f4156b6e1afc67510f8a691337732286977b8"
+  },
+  "target_id": "proposition"
+}
