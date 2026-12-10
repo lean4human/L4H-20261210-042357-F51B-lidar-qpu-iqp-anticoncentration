@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042357-F51B-lidar-qpu-iqp-anticoncentration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $d\\ge 3$. For each admissible size $n$, let $H_n$ be a fixed simple $D$-regular graph on $n$ labelled vertices, where $D\\ge d$. A $d$-factor is a spanning $d$-regular subgraph of $H_n$. Draw $G$ uniformly from the $d$-factors of $H_n$. Independently draw $\\theta_1,\\ldots,\\theta_n$ uniformly from $[0,2\\pi)$.\n\nLet $W$ be the Hadamard gate, $Z_i$ the Pauli $Z$ operator on qubit $i$, and $R_Z(\\theta)=e^{-i\\theta Z/2}$. For arbitrary fixed one-qubit angles $v_i\\in\\mathbb R$, set\n$$\nH'_Z(G)=\\sum_{i=1}^n v_i Z_i+\\frac{\\pi}{4}\\sum_{\\{i,j\\}\\in E(G)} Z_iZ_j,\n\\qquad\nU_{G,\\theta}=\\left(\\bigotimes_{i=1}^n W R_Z(\\theta_i)\\right)e^{-iH'_Z(G)}W^{\\otimes n}.\n$$\nFor each output string $s\\in\\{0,1\\}^n$, write $P_{G,\\theta}(s)=|\\langle s|U_{G,\\theta}|0^{\\otimes n}\\rangle|^2$.\n\nDo there exist $a,b>0$ depending only on $d$ such that, for every admissible size, hardware graph, choice of fixed angles, and output string $s$,\n$$\n\\Pr_{G,\\theta}\\!\\left[P_{G,\\theta}(s)\\ge a\\,2^{-n}\\right]\\ge b?\n$$",
+          "title": "Lidar’s anticoncentration conjecture for the QPU-restricted IQP ensemble",
+          "value": "The lower bound would supply the anticoncentration assumption used by Theorem 2 to derive sampling hardness for the hardware-restricted ensemble."
+        },
+        "zh": {
+          "statement": "固定整数 $d\\ge 3$。对每个合格的规模 $n$，令 $H_n$ 为一个固定的 $D$ 正则简单图，顶点共有 $n$ 个且带标号，其中 $D\\ge d$。$H_n$ 的 $d$ 因子是它的 $d$ 正则生成子图。从这些 $d$ 因子中均匀抽取 $G$，并且独立于 $G$，从 $[0,2\\pi)$ 独立均匀抽取 $\\theta_1,\\ldots,\\theta_n$。\n\n设 $W$ 为 Hadamard 门，$Z_i$ 为作用于第 $i$ 个量子比特的 Pauli $Z$ 算符，且 $R_Z(\\theta)=e^{-i\\theta Z/2}$。给定任意固定的单量子比特角 $v_i\\in\\mathbb R$，令\n$$\nH'_Z(G)=\\sum_{i=1}^n v_i Z_i+\\frac{\\pi}{4}\\sum_{\\{i,j\\}\\in E(G)} Z_iZ_j,\n\\qquad\nU_{G,\\theta}=\\left(\\bigotimes_{i=1}^n W R_Z(\\theta_i)\\right)e^{-iH'_Z(G)}W^{\\otimes n}.\n$$\n对每个输出位串 $s\\in\\{0,1\\}^n$，记 $P_{G,\\theta}(s)=|\\langle s|U_{G,\\theta}|0^{\\otimes n}\\rangle|^2$。\n\n是否存在仅依赖于 $d$ 的 $a,b>0$，使得对每个合格的规模、硬件图、固定角选择及输出位串 $s$，都有\n$$\n\\Pr_{G,\\theta}\\!\\left[P_{G,\\theta}(s)\\ge a\\,2^{-n}\\right]\\ge b?\n$$",
+          "title": "Lidar 的 QPU 受限 IQP 系综反集中猜想",
+          "value": "该下界是定理 2 在推导硬件受限系综采样困难性时使用的反集中假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel A. Lidar"
+        ],
+        "locator": "p. 4, Conjecture 2 and Eq. (20). Definition 1 spans pp. 3–4. The factor ensemble and IQP circuit are given in Eqs. (17)–(19), p. 4.",
+        "path": "README.md",
+        "prior_credit": "Daniel A. Lidar posed Conjecture 2. TrureTuring’s cited Lean result refutes the uniform lower bound on a simple 5-regular hardware family with 4-factors, sizes n = 6m with m ≥ 3, and fixed fields v_i = π/7. This family suffices to refute the universal statement.",
+        "revision": "a97164ae8aa1db4796f8619908186c28b4b29339",
+        "sha256": "b414ff4e9f6799085dc6b9695c52fa286c24edf2c5cb448dd68f6d18f3368178"
+      },
+      "state": "preparing",
+      "target_digest": "ea74b40fda5f496f081e55987d8f4156b6e1afc67510f8a691337732286977b8"
+    }
+  }
 }
